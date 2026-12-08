@@ -1,0 +1,44 @@
+{
+  "name": "booking-mern-server",
+  "version": "1.0.0",
+  "description": "MERN backend for booking migration",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development nodemon src/server.js",
+    "start": "cross-env NODE_ENV=production node src/server.js",
+    "lint": "eslint .",
+    "seed": "node src/config/seed.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test",
+    "reminders": "node scripts/reminder-emails.js",
+    "db:migrate": "node src/db/runMigrate.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "cross-env": "^7.0.3",
+    "csv-parse": "7.0.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.22.3",
+    "express-rate-limit": "8.7.0",
+    "helmet": "^7.1.0",
+    "http-status-codes": "^2.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "knex": "^3.1.0",
+    "morgan": "^1.10.0",
+    "multer": "^2.1.1",
+    "mysql2": "^3.24.4",
+    "nodemailer": "10.0.16",
+    "pdfkit": "^0.15.0",
+    "stripe": "^17.4.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.4",
+    "eslint": "^9.8.0",
+    "globals": "14.0.0",
+    "nodemon": "^3.1.4"
+  }
+}

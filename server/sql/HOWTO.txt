@@ -1,0 +1,41 @@
+Database setup
+==============
+
+The API uses the same MySQL tables (tbl_*) as the legacy PHP booking app. Supported: MySQL 8.0+
+(tested with MySQL 9.6 in its default strict mode). MariaDB 10.5+ should work but has not been
+tested. Full go-live steps are in
+docs/GO_LIVE.md.
+
+Fresh install (no existing data)
+--------------------------------
+  mysql -u root -p -e "CREATE DATABASE booking CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+  mysql -u <user> -p booking < server/sql/schema.sql
+  cd server && npm run db:migrate          # adds tbl_audit_logs, tbl_api_refresh_tokens, tbl_invoices
+  npm run create-admin -- you@example.com  # first staff login (see scripts/create-admin.js)
+
+Moving an existing legacy database
+----------------------------------
+1. Dump the legacy database (structure and data):
+     mysqldump --single-transaction --routines <legacy_db> > legacy.sql
+
+2. Load it into the new server.
+   - MariaDB (not tested): load it as-is.
+   - MySQL 8+: the legacy tbl_booking has a 24-column index called `price` that MySQL refuses
+     (max 16 columns), and zero dates that strict mode rejects. Strip the index line and relax
+     the mode for the import:
+       ( echo "SET SESSION sql_mode='';"; sed '/^  KEY `price` (`price`,`reference`/d' legacy.sql ) \
+         | mysql -u <user> -p booking
+
+3. Upgrade it, in order (both are safe to run again):
+     mysql -u <user> -p booking < server/sql/patches/001-upgrade-legacy-database.sql
+     mysql -u <user> -p booking < server/sql/patches/002-roles.sql
+   001 drops the oversized index, fixes the zero-date default, moves every table to InnoDB and
+   converts it to utf8mb4. 002 adds the Operator, Driver and Supplier roles (without them a new
+   operator, driver or supplier login would be given the Admin role), and turns legacy "Admin"
+   logins that have an operator or airport set into Operators.
+
+4. cd server && npm run db:migrate
+
+Backups
+-------
+  mysqldump --single-transaction <db> > backup-$(date +%F).sql
