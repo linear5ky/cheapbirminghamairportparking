@@ -1,0 +1,42 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Build client
+        working-directory: client
+        run: |
+          npm ci
+          npm run build
+
+      - name: Send to the Droplet and restart
+        env:
+          SSH_KEY: ${{ secrets.DROPLET_SSH_KEY }}
+          HOST: ${{ secrets.DROPLET_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+          rsync -az --delete \
+            --exclude node_modules \
+            --exclude .env.production \
+            --exclude uploads \
+            server/ "root@${HOST}:/srv/booking/server/"
+          rsync -az --delete \
+            client/dist/ "root@${HOST}:/srv/booking/client/dist/"
+          ssh "root@${HOST}" "chown -R booking:booking /srv/booking && sudo -u booking npm ci --omit=dev --prefix /srv/booking/server && systemctl restart booking-api"
