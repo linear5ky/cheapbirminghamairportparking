@@ -10,6 +10,7 @@ export const SettingsPage = () => {
     smtpPass: "",
     smtpPort: 587,
     bccEmail: "",
+    fromEmail: "",
     capacityLimit: 0
   });
   const [smtpPassSaved, setSmtpPassSaved] = useState(false);
@@ -29,6 +30,7 @@ export const SettingsPage = () => {
           smtpPass: "",
           smtpPort: response.data.smtpPort || 587,
           bccEmail: response.data.bccEmail || "",
+          fromEmail: response.data.fromEmail || "",
           capacityLimit: response.data.capacityLimit || 0
         });
         setSmtpPassSaved(Boolean(response.data.smtpPassConfigured));
@@ -73,7 +75,10 @@ export const SettingsPage = () => {
     <div className="card space-y-4">
       <div>
         <h2 className="text-lg font-semibold text-slate-900">Global settings</h2>
-        <p className="text-sm text-slate-600">Email (SMTP) and general operational settings for the system.</p>
+        <p className="text-sm text-slate-600">
+          Email (SMTP) and general operational settings. Sender email is the From address. With Mailjet, SMTP
+          user is the API key, and the sender must be an address on the linked domain.
+        </p>
       </div>
 
       <form className="grid gap-4 md:grid-cols-2" onSubmit={submit}>
@@ -82,6 +87,7 @@ export const SettingsPage = () => {
           ["smtpUser", "SMTP user", "text"],
           ["smtpPass", "SMTP password", "password"],
           ["smtpPort", "SMTP port", "number"],
+          ["fromEmail", "Sender email", "email"],
           ["bccEmail", "BCC email", "email"],
           ["capacityLimit", "Capacity limit", "number"]
         ].map(([field, label, type]) => (

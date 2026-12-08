@@ -26,13 +26,15 @@ Moving an existing legacy database
        ( echo "SET SESSION sql_mode='';"; sed '/^  KEY `price` (`price`,`reference`/d' legacy.sql ) \
          | mysql -u <user> -p booking
 
-3. Upgrade it, in order (both are safe to run again):
+3. Upgrade it, in order (each is safe to run again):
      mysql -u <user> -p booking < server/sql/patches/001-upgrade-legacy-database.sql
      mysql -u <user> -p booking < server/sql/patches/002-roles.sql
+     mysql -u <user> -p booking < server/sql/patches/003-settings-from-email.sql
    001 drops the oversized index, fixes the zero-date default, moves every table to InnoDB and
    converts it to utf8mb4. 002 adds the Operator, Driver and Supplier roles (without them a new
    operator, driver or supplier login would be given the Admin role), and turns legacy "Admin"
-   logins that have an operator or airport set into Operators.
+   logins that have an operator or airport set into Operators. 003 adds the sender email column
+   on tbl_settings. The API also adds that column when it starts.
 
 4. cd server && npm run db:migrate
 

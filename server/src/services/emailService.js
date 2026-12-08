@@ -5,6 +5,14 @@ import { escapeHtml } from "../utils/escapeHtml.js";
 
 const getSettings = async () => Setting.findOne({ key: "global" });
 
+/** From address. SMTP user is the mailbox only when it is an email; Mailjet's user is an API key. */
+export const mailFromAddress = (settings) => {
+  const configured = String(settings?.fromEmail || "").trim();
+  if (configured) return configured;
+  const user = String(settings?.smtpUser || "").trim();
+  return user.includes("@") ? user : "";
+};
+
 export const emailService = {
   async getTransporter() {
     const s = await getSettings();
@@ -24,12 +32,16 @@ export const emailService = {
     if (!s?.smtpHost || !s.smtpUser) {
       return { skipped: true, reason: "SMTP not configured" };
     }
+    const from = mailFromAddress(s);
+    if (!from) {
+      return { skipped: true, reason: "Sender email is not configured" };
+    }
     const transporter = await this.getTransporter();
     if (!transporter) {
       return { skipped: true, reason: "No transporter" };
     }
     await transporter.sendMail({
-      from: `"Bookings" <${s.smtpUser}>`,
+      from: `"Bookings" <${from}>`,
       to,
       bcc: s.bccEmail || undefined,
       subject,

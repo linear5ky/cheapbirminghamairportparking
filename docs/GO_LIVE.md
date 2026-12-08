@@ -43,7 +43,7 @@ client after changing anything in this file.
 Follow `server/sql/HOWTO.txt`:
 
 - **Fresh install:** create the database and load `server/sql/schema.sql`.
-- **Moving the existing booking database:** dump it, load it, then run the two scripts in
+- **Moving the existing booking database:** dump it, load it, then run the scripts in
   `server/sql/patches/` in order. Do not skip `002-roles.sql`. Without it, new operator, driver and
   supplier logins are given the Admin role. It also turns the legacy per-operator "Admin" logins
   (Admin users with an operator or airport set) into Operators, so they keep seeing only their own

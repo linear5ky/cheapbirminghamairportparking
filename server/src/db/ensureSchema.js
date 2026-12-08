@@ -59,4 +59,15 @@ export const ensureSchema = async (db) => {
   for (const sql of auxStatements) {
     await db.raw(sql);
   }
+
+  // Sender address is separate from smtpuser so Mailjet can authenticate with an API key
+  // while From stays an address on the linked domain.
+  if (await db.schema.hasTable(T.settings)) {
+    const hasFrom = await db.schema.hasColumn(T.settings, "fromemail");
+    if (!hasFrom) {
+      await db.schema.alterTable(T.settings, (table) => {
+        table.string("fromemail", 100).nullable();
+      });
+    }
+  }
 };

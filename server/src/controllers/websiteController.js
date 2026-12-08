@@ -1,5 +1,5 @@
 import { StatusCodes } from "http-status-codes";
-import { emailService } from "../services/emailService.js";
+import { emailService, mailFromAddress } from "../services/emailService.js";
 import { Setting } from "../models/Setting.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { AppError } from "../utils/AppError.js";
@@ -28,7 +28,7 @@ export const websiteController = {
 
   /**
    * Legacy `ApiController::send_contact_us` — email operators from the public `contact.php` form.
-   * Recipient: website `email` (support), then `CONTACT_ENQUIRY_TO` env, then global SMTP user from settings.
+   * Recipient: website `email` (support), then `CONTACT_ENQUIRY_TO` env, then the sender address in settings.
    */
   submitContactEnquiry: asyncHandler(async (req, res) => {
     const b = req.validated.body;
@@ -59,12 +59,12 @@ export const websiteController = {
       String(process.env.CONTACT_ENQUIRY_TO || "")
         .trim()
         .toLowerCase() ||
-      String((await Setting.findOne({ key: "global" }))?.smtpUser || "").trim() ||
+      mailFromAddress(await Setting.findOne({ key: "global" })).toLowerCase() ||
       "";
 
     if (!to) {
       throw new AppError(
-        "No enquiry recipient configured (website email, CONTACT_ENQUIRY_TO, or SMTP user in settings).",
+        "No enquiry recipient configured (website email, CONTACT_ENQUIRY_TO, or sender email in settings).",
         StatusCodes.SERVICE_UNAVAILABLE
       );
     }

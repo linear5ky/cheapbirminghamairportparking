@@ -229,7 +229,8 @@ admins.
 ### `tbl_settings`: global settings
 
 A single row: SMTP server, user, password and port for emails (`smtphost`, `smtpuser`,
-`smtppass`, `smtpport`), the BCC address for booking copies (`bccemail`) and `capacity_limit`.
+`smtppass`, `smtpport`), the From address (`fromemail`), the BCC address for booking copies
+(`bccemail`) and `capacity_limit`.
 Edited under **Admin > Settings**. The SMTP password is write-only in the admin.
 
 ### `tbl_booking_account`: advertising cost records

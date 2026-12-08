@@ -11,6 +11,7 @@ const fromRow = (row) =>
         smtpPass: row.smtppass || "",
         smtpPort: row.smtpport ?? 587,
         bccEmail: row.bccemail || "",
+        fromEmail: row.fromemail || "",
         capacityLimit: row.capacity_limit ?? 0,
         createdAt: null,
         updatedAt: null
@@ -24,6 +25,7 @@ const buildPatch = (payload) => {
   if (payload.smtpPass !== undefined) patch.smtppass = payload.smtpPass;
   if (payload.smtpPort !== undefined) patch.smtpport = payload.smtpPort;
   if (payload.bccEmail !== undefined) patch.bccemail = payload.bccEmail;
+  if (payload.fromEmail !== undefined) patch.fromemail = payload.fromEmail;
   if (payload.capacityLimit !== undefined) patch.capacity_limit = payload.capacityLimit;
   return patch;
 };
@@ -49,6 +51,7 @@ export const Setting = {
       smtppass: data.smtpPass ?? "",
       smtpport: data.smtpPort ?? 587,
       bccemail: data.bccEmail ?? "",
+      fromemail: data.fromEmail ?? "",
       capacity_limit: data.capacityLimit ?? 0
     });
     const newId = Array.isArray(ins) ? ins[0] : ins;
@@ -70,6 +73,7 @@ export const Setting = {
               smtppass: payload.smtpPass ?? "",
               smtpport: payload.smtpPort ?? 587,
               bccemail: payload.bccEmail ?? "",
+              fromemail: payload.fromEmail ?? "",
               capacity_limit: payload.capacityLimit ?? 0
             });
             const newId = Array.isArray(ins) ? ins[0] : ins;
