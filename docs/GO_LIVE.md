@@ -128,6 +128,10 @@ server {
     root /srv/booking/client/dist;
     client_max_body_size 5m;
 
+    # client/public → dist: robots.txt and sitemap.xml are served via try_files $uri
+    gzip on;
+    gzip_types text/css application/javascript application/xml text/plain;
+
     location /api/ {
         proxy_pass http://127.0.0.1:5000;
         proxy_set_header Host $host;
@@ -136,10 +140,23 @@ server {
     }
 
     location / {
-        try_files $uri /index.html;
+        try_files $uri $uri/ /index.html;
     }
 }
+```
 
+**SEO notes**
+
+- After each client build, `dist/robots.txt` and `dist/sitemap.xml` are copied from `client/public/`.
+  `try_files $uri` serves them with the correct content type instead of returning the SPA shell.
+- Include **www** on the TLS certificate (or redirect www → apex) so `https://www…` does not fail SSL.
+- The React app still returns `index.html` for unknown paths (HTTP 200). Fixing soft 404s needs a
+  prerender service or custom nginx rules; crawlers rely on the sitemap for the real URLs.
+- In **Domains**, set **Web name**, **Page title**, **Meta description (SEO)**, **Introduction**,
+  and **Why choose** for each site. Restarting the API applies `meta_description` if the column
+  was missing (`ensureSchema`).
+
+```nginx
 server {
     listen 80;
     server_name admin.example.com parking-site-one.co.uk parking-site-two.co.uk;

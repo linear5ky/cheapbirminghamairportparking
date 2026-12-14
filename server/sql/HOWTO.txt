@@ -30,11 +30,13 @@ Moving an existing legacy database
      mysql -u <user> -p booking < server/sql/patches/001-upgrade-legacy-database.sql
      mysql -u <user> -p booking < server/sql/patches/002-roles.sql
      mysql -u <user> -p booking < server/sql/patches/003-settings-from-email.sql
+     mysql -u <user> -p booking < server/sql/patches/004-seo-meta-description.sql
    001 drops the oversized index, fixes the zero-date default, moves every table to InnoDB and
    converts it to utf8mb4. 002 adds the Operator, Driver and Supplier roles (without them a new
    operator, driver or supplier login would be given the Admin role), and turns legacy "Admin"
    logins that have an operator or airport set into Operators. 003 adds the sender email column
-   on tbl_settings. The API also adds that column when it starts.
+   on tbl_settings. 004 adds tbl_websites.meta_description and can seed Birmingham copy (id=1).
+   The API also adds meta_description on tbl_websites and fromemail on tbl_settings when it starts.
 
 4. cd server && npm run db:migrate
 
