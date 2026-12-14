@@ -152,7 +152,6 @@ export function PublicSiteChrome({ publicSite, menuOpen, setMenuOpen, searchSuff
             </div>
             <nav className="ref-footer-nav" aria-label="Footer">
               <Link to={to("/")}>Book parking</Link>
-              <Link to={to("/park-and-ride")}>Park and ride</Link>
               <Link to={to("/meet-and-greet")}>Meet and greet</Link>
               <Link to={to("/faq")}>FAQ</Link>
               <Link to={to("/contact")}>Contact us</Link>

@@ -710,7 +710,6 @@ export const PublicBookingPage = () => {
     publicSite?.pageTitle?.trim() ||
     (publicSite?.siteName ? `Book parking with ${publicSite.siteName}` : "Stress-free airport parking, redesigned.");
   const introHtml = publicSite?.introduction?.trim();
-  const whyChooseHtml = publicSite?.whyChoose?.trim();
   const reviewsBannerSrc = websiteAssetUrl(publicSite?.reviewsBanner);
 
   const termsPath = pathWithPublicSiteQuery("/terms-and-conditions", searchSuffix);
@@ -1642,7 +1641,6 @@ export const PublicBookingPage = () => {
               ))}
             </div>
             <nav className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium" aria-label="Parking guides">
-              <Link to={pathWithPublicSiteQuery("/park-and-ride", searchSuffix)}>Park and ride at BHX</Link>
               <Link to={pathWithPublicSiteQuery("/meet-and-greet", searchSuffix)}>Meet and greet at BHX</Link>
               <Link to={pathWithPublicSiteQuery("/faq", searchSuffix)}>Parking FAQ</Link>
             </nav>
@@ -1758,19 +1756,6 @@ export const PublicBookingPage = () => {
           </article>
         </div>
       </section>
-      {bookingPhase === "dates" && whyChooseHtml ? (
-        <section className="ref-marketing-section ref-why-choose-section">
-          <span className="ref-marketing-eyebrow">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden />
-            Why choose us
-          </span>
-          <h2 className="ref-marketing-heading">Why book with us</h2>
-          <div
-            className="public-site-why-choose max-w-3xl text-base leading-relaxed text-slate-600 [&_a]:text-[var(--ref-primary)] [&_a]:underline [&_p]:mb-2 [&_ul]:list-disc [&_ul]:pl-5"
-            dangerouslySetInnerHTML={{ __html: sanitizeHtml(whyChooseHtml) }}
-          />
-        </section>
-      ) : null}
       </PublicSiteChrome>
     </PublicSiteRoot>
   );

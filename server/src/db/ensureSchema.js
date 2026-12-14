@@ -85,8 +85,6 @@ export const ensureSchema = async (db) => {
       "Compare Birmingham Airport (BHX) park and ride and meet and greet parking. Live prices, secure booking, and UK customer support.";
     const introduction =
       "<p>We compare trusted car parks serving <strong>Birmingham Airport (BHX)</strong> so you can see live prices for your travel dates and book in minutes. Choose park and ride or meet and greet options from vetted, insured operators.</p>";
-    const whyChoose =
-      "<ul><li>Live prices for your exact travel dates</li><li>Park and ride and meet and greet options</li><li>Secure checkout with Stripe</li><li>UK-based customer support</li></ul>";
     await db.raw(
       `UPDATE \`${T.websiteConfigs}\` SET
         web_name = 'Cheap Birmingham Airport Parking',
@@ -94,17 +92,25 @@ export const ensureSchema = async (db) => {
         airport_name = COALESCE(NULLIF(TRIM(airport_name), ''), 'Birmingham Airport (BHX)'),
         title = COALESCE(NULLIF(TRIM(title), ''), 'Cheap Birmingham Airport Parking | BHX Park & Ride'),
         meta_description = COALESCE(NULLIF(TRIM(meta_description), ''), ?),
-        introduction = COALESCE(NULLIF(TRIM(introduction), ''), ?),
-        why_choose = COALESCE(NULLIF(TRIM(why_choose), ''), ?)
+        introduction = COALESCE(NULLIF(TRIM(introduction), ''), ?)
       WHERE domain LIKE ?
         AND (
           web_name LIKE '%Aiport%'
           OR TRIM(COALESCE(title, '')) = ''
           OR TRIM(COALESCE(meta_description, '')) = ''
           OR TRIM(COALESCE(introduction, '')) = ''
-          OR TRIM(COALESCE(why_choose, '')) = ''
         )`,
-      [metaDescription, introduction, whyChoose, "%cheapbirminghamairportparking.co.uk%"]
+      [metaDescription, introduction, "%cheapbirminghamairportparking.co.uk%"]
+    );
+    await db.raw(
+      `UPDATE \`${T.websiteConfigs}\` SET why_choose = ''
+      WHERE domain LIKE ?
+        AND why_choose IN (?, ?)`,
+      [
+        "%cheapbirminghamairportparking.co.uk%",
+        "<ul><li>Live prices for your exact travel dates</li><li>Park and ride and meet and greet options</li><li>Secure checkout with Stripe</li><li>UK-based customer support</li></ul>",
+        "<ul><li>Live prices for your exact travel dates</li><li>Park and ride and meet &amp; greet options</li><li>Secure checkout with Stripe</li><li>UK-based customer support</li></ul>"
+      ]
     );
   }
 };

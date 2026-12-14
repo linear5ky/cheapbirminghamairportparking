@@ -18,10 +18,6 @@ SET
   `introduction` = COALESCE(
     NULLIF(TRIM(`introduction`), ''),
     '<p>We compare trusted car parks serving <strong>Birmingham Airport (BHX)</strong> so you can see live prices for your travel dates and book in minutes. Choose park and ride or meet and greet options from vetted, insured operators.</p>'
-  ),
-  `why_choose` = COALESCE(
-    NULLIF(TRIM(`why_choose`), ''),
-    '<ul><li>Live prices for your exact travel dates</li><li>Park and ride and meet &amp; greet options</li><li>Secure checkout with Stripe</li><li>UK-based customer support</li></ul>'
   )
 WHERE `id` = 1
   AND (
@@ -29,5 +25,4 @@ WHERE `id` = 1
     OR TRIM(COALESCE(`title`, '')) = ''
     OR TRIM(COALESCE(`meta_description`, '')) = ''
     OR TRIM(COALESCE(`introduction`, '')) = ''
-    OR TRIM(COALESCE(`why_choose`, '')) = ''
   );
