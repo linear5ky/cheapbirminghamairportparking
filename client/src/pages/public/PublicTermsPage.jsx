@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { usePublicWebsiteConfig, pathWithPublicSiteQuery } from "../../hooks/usePublicWebsiteConfig.js";
+import { usePublicSeo } from "../../hooks/usePublicSeo.js";
 import { PublicSiteChrome, PublicSiteRoot } from "./PublicSiteChrome.jsx";
 import "../../styles/publicBookingReference.css";
 import { sanitizeHtml } from "../../utils/sanitizeHtml.js";
@@ -17,10 +18,7 @@ export function PublicTermsPage() {
     };
   }, [menuOpen]);
 
-  useEffect(() => {
-    const t = publicSite?.siteName?.trim();
-    document.title = t ? `${t} — Terms & Conditions` : "Terms & Conditions";
-  }, [publicSite]);
+  usePublicSeo({ publicSite, pageTitle: "Terms & Conditions", canonicalPath: "/terms-and-conditions" });
 
   const html =
     (publicSite?.termsConditions || "").trim() ||

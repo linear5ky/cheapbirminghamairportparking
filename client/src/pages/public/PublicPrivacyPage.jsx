@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { usePublicWebsiteConfig, pathWithPublicSiteQuery } from "../../hooks/usePublicWebsiteConfig.js";
+import { usePublicSeo } from "../../hooks/usePublicSeo.js";
 import { PublicSiteChrome, PublicSiteRoot } from "./PublicSiteChrome.jsx";
 import "../../styles/publicBookingReference.css";
 import { sanitizeHtml } from "../../utils/sanitizeHtml.js";
@@ -17,10 +18,7 @@ export function PublicPrivacyPage() {
     };
   }, [menuOpen]);
 
-  useEffect(() => {
-    const t = publicSite?.siteName?.trim();
-    document.title = t ? `${t} — Privacy Policy` : "Privacy Policy";
-  }, [publicSite]);
+  usePublicSeo({ publicSite, pageTitle: "Privacy Policy", canonicalPath: "/privacy" });
 
   const html =
     (publicSite?.privacyPolicy || "").trim() ||
@@ -41,7 +39,7 @@ export function PublicPrivacyPage() {
             ← Back to booking
           </Link>
           <div className="ref-page-card">
-            <h1 className="ref-page-title">{publicSite?.siteName?.trim() || "Privacy"}</h1>
+            <h1 className="ref-page-title">Privacy Policy</h1>
             <p className="ref-page-subtitle">Privacy policy</p>
             <div
               className="privacy-content ref-page-prose text-slate-700 [&_a]:text-[var(--ref-primary)] [&_a]:underline [&_img]:max-w-full [&_p]:mb-3 [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-5"

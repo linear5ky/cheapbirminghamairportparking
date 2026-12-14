@@ -16,6 +16,7 @@ const emptyForm = {
   email: "",
   type: "AIRPORT",
   title: "",
+  metaDescription: "",
   logo: "",
   reviews: "",
   introduction: "",
@@ -48,6 +49,7 @@ function apiToForm(w) {
     email: w.email ?? "",
     type: w.type === "PORT" ? "PORT" : "AIRPORT",
     title: w.title ?? "",
+    metaDescription: w.metaDescription ?? "",
     logo: w.logo ?? "",
     reviews: w.reviews ?? "",
     introduction: w.introduction ?? "",
@@ -82,6 +84,7 @@ function formToPayload(f) {
     email: f.email.trim(),
     type: f.type,
     title: f.title.trim() || null,
+    metaDescription: f.metaDescription.trim() || null,
     logo: f.logo.trim() || null,
     reviews: f.reviews.trim() || null,
     introduction: f.introduction || null,
@@ -277,8 +280,17 @@ export const WebsiteFormPage = () => {
 
         {/* Row 4: Title | Logo | Reviews */}
         <div className="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-12">
-          <Field label="Title" className="md:col-span-5">
+          <Field label="Page title (H1 / browser tab)" className="md:col-span-12">
             <input className="input" value={form.title} onChange={set("title")} maxLength={255} />
+          </Field>
+          <Field label="Meta description (SEO)" className="md:col-span-12">
+            <textarea
+              className="input min-h-[72px] text-sm"
+              value={form.metaDescription}
+              onChange={set("metaDescription")}
+              maxLength={320}
+              placeholder="Shown in Google results — up to 320 characters."
+            />
           </Field>
           <div className="md:col-span-3">
             <WebsiteImageField variant="logo" label="Logo" value={form.logo} onChange={set("logo")} token={token} />

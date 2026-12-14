@@ -22,6 +22,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { usePublicWebsiteConfig, pathWithPublicSiteQuery } from "../../hooks/usePublicWebsiteConfig.js";
+import { usePublicSeo } from "../../hooks/usePublicSeo.js";
 import { PublicSiteChrome, PublicSiteRoot } from "./PublicSiteChrome.jsx";
 import { DateField } from "../../components/DateField.jsx";
 import { StripeCheckout } from "../../components/StripeCheckout.jsx";
@@ -265,10 +266,7 @@ export const PublicBookingPage = () => {
     };
   }, [menuOpen]);
 
-  useEffect(() => {
-    const t = publicSite?.pageTitle?.trim() || publicSite?.siteName?.trim();
-    if (t) document.title = t;
-  }, [publicSite]);
+  usePublicSeo({ publicSite, canonicalPath: "/" });
 
   useEffect(() => {
     if (!configReady) return;
@@ -712,6 +710,7 @@ export const PublicBookingPage = () => {
     publicSite?.pageTitle?.trim() ||
     (publicSite?.siteName ? `Book parking with ${publicSite.siteName}` : "Stress-free airport parking, redesigned.");
   const introHtml = publicSite?.introduction?.trim();
+  const whyChooseHtml = publicSite?.whyChoose?.trim();
   const reviewsBannerSrc = websiteAssetUrl(publicSite?.reviewsBanner);
 
   const termsPath = pathWithPublicSiteQuery("/terms-and-conditions", searchSuffix);
@@ -1754,6 +1753,19 @@ export const PublicBookingPage = () => {
           </article>
         </div>
       </section>
+      {bookingPhase === "dates" && whyChooseHtml ? (
+        <section className="ref-marketing-section ref-why-choose-section">
+          <span className="ref-marketing-eyebrow">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden />
+            Why choose us
+          </span>
+          <h2 className="ref-marketing-heading">Why book with us</h2>
+          <div
+            className="public-site-why-choose max-w-3xl text-base leading-relaxed text-slate-600 [&_a]:text-[var(--ref-primary)] [&_a]:underline [&_p]:mb-2 [&_ul]:list-disc [&_ul]:pl-5"
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(whyChooseHtml) }}
+          />
+        </section>
+      ) : null}
       </PublicSiteChrome>
     </PublicSiteRoot>
   );

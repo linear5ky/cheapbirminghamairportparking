@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { usePublicWebsiteConfig, pathWithPublicSiteQuery } from "../../hooks/usePublicWebsiteConfig.js";
+import { usePublicSeo } from "../../hooks/usePublicSeo.js";
 import { PublicSiteChrome, PublicSiteRoot } from "./PublicSiteChrome.jsx";
 import { api } from "../../services/api.js";
 import "../../styles/publicBookingReference.css";
@@ -38,10 +39,7 @@ export function PublicContactPage() {
     };
   }, [menuOpen]);
 
-  useEffect(() => {
-    const t = publicSite?.siteName?.trim();
-    document.title = t ? `${t} — Contact us` : "Contact us";
-  }, [publicSite]);
+  usePublicSeo({ publicSite, pageTitle: "Contact us", canonicalPath: "/contact" });
 
   const contactHtml = (publicSite?.contactUs || "").trim();
 

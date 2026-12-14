@@ -66,6 +66,7 @@ opened on. Edited under **Admin > Domains**.
 | `web_name`, `airport_name`, `legal_name`, `email`, `customer_service` | Names and contact details shown on the site. |
 | `type` | `AIRPORT` or `PORT`. |
 | `title`, `logo`, `reviews` | Page title, logo file and reviews banner file (files live in `server/uploads/websites/`). |
+| `title`, `meta_description` | Public page H1 / browser title and meta description (SEO). |
 | `introduction`, `footer`, `terms_conditions`, `privacy_policy`, `contact_us`, `why_choose` | Page content as HTML. It is sanitised before display. |
 | `header_color`, `footer_color` | Brand colours. |
 | `google_analytics_id`, `google_adwords_id`, `google_conversion_event_id` | Optional Google tags. The conversion is sent after a payment is confirmed. |

@@ -419,6 +419,7 @@ CREATE TABLE IF NOT EXISTS `tbl_websites` (
   `type` enum('AIRPORT','PORT') DEFAULT 'AIRPORT',
   `code` varchar(10) DEFAULT NULL,
   `title` varchar(255) DEFAULT NULL,
+  `meta_description` varchar(320) DEFAULT NULL,
   `logo` varchar(255) DEFAULT NULL,
   `reviews` varchar(255) DEFAULT NULL,
   `introduction` text,
