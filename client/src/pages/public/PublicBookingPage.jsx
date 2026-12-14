@@ -1641,6 +1641,11 @@ export const PublicBookingPage = () => {
                 </article>
               ))}
             </div>
+            <nav className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium" aria-label="Parking guides">
+              <Link to={pathWithPublicSiteQuery("/park-and-ride", searchSuffix)}>Park and ride at BHX</Link>
+              <Link to={pathWithPublicSiteQuery("/meet-and-greet", searchSuffix)}>Meet and greet at BHX</Link>
+              <Link to={pathWithPublicSiteQuery("/faq", searchSuffix)}>Parking FAQ</Link>
+            </nav>
           </div>
         ) : null}
       </div>
