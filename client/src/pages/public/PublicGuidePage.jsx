@@ -42,25 +42,6 @@ function useGuideChrome() {
   return { ...config, menuOpen, setMenuOpen };
 }
 
-export function PublicMeetAndGreetPage() {
-  const { publicSite, searchSuffix, menuOpen, setMenuOpen } = useGuideChrome();
-  usePublicSeo({
-    publicSite,
-    pageTitle: "Meet and greet",
-    canonicalPath: "/meet-and-greet"
-  });
-
-  return (
-    <GuideLayout
-      publicSite={publicSite}
-      menuOpen={menuOpen}
-      setMenuOpen={setMenuOpen}
-      searchSuffix={searchSuffix}
-      title="Meet and greet"
-    />
-  );
-}
-
 export function PublicFaqPage() {
   const { publicSite, searchSuffix, menuOpen, setMenuOpen } = useGuideChrome();
   usePublicSeo({

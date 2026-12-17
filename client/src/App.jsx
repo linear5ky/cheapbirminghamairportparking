@@ -27,7 +27,7 @@ import { PublicBookingPage } from "./pages/public/PublicBookingPage.jsx";
 import { PublicContactPage } from "./pages/public/PublicContactPage.jsx";
 import { PublicPrivacyPage } from "./pages/public/PublicPrivacyPage.jsx";
 import { PublicTermsPage } from "./pages/public/PublicTermsPage.jsx";
-import { PublicFaqPage, PublicMeetAndGreetPage } from "./pages/public/PublicGuidePage.jsx";
+import { PublicFaqPage } from "./pages/public/PublicGuidePage.jsx";
 import { PaymentReturnPage } from "./pages/public/PaymentReturnPage.jsx";
 
 /** Admin-only deploy: no public booking at `/`; root and unknown paths go to `/login`. Set `VITE_ADMIN_ONLY=true` in `.env`. */
@@ -124,7 +124,6 @@ export default function App() {
       {!adminOnly ? <Route path="/terms-and-conditions" element={<PublicTermsPage />} /> : null}
       {!adminOnly ? <Route path="/privacy" element={<PublicPrivacyPage />} /> : null}
       {!adminOnly ? <Route path="/contact" element={<PublicContactPage />} /> : null}
-      {!adminOnly ? <Route path="/meet-and-greet" element={<PublicMeetAndGreetPage />} /> : null}
       {!adminOnly ? <Route path="/faq" element={<PublicFaqPage />} /> : null}
       <Route path="/payment-return" element={<PaymentReturnPage />} />
       {adminOnly ? (
