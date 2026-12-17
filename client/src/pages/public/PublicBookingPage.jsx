@@ -25,6 +25,7 @@ import { usePublicWebsiteConfig, pathWithPublicSiteQuery } from "../../hooks/use
 import { usePublicSeo } from "../../hooks/usePublicSeo.js";
 import { PublicSiteChrome, PublicSiteRoot } from "./PublicSiteChrome.jsx";
 import { DateField } from "../../components/DateField.jsx";
+import { PublicFaqAccordion, PublicFaqContactLine } from "../../components/PublicFaqAccordion.jsx";
 import { StripeCheckout } from "../../components/StripeCheckout.jsx";
 import { API_BASE_URL, api, websiteAssetUrl } from "../../services/api.js";
 import "../../styles/publicBookingReference.css";
@@ -1645,6 +1646,18 @@ export const PublicBookingPage = () => {
               <Link to={pathWithPublicSiteQuery("/faq", searchSuffix)}>Parking FAQ</Link>
             </nav>
           </div>
+        ) : null}
+        {bookingPhase === "dates" ? (
+          <section id="faq" className="ref-marketing-section mt-14" aria-labelledby="faq-heading">
+            <span className="ref-marketing-eyebrow">FAQ</span>
+            <h2 id="faq-heading" className="ref-marketing-heading">
+              Frequently asked questions
+            </h2>
+            <div className="mt-6 rounded-2xl border border-[var(--ref-border)] bg-white px-5 shadow-[var(--ref-shadow)] sm:px-6">
+              <PublicFaqAccordion />
+            </div>
+            <PublicFaqContactLine />
+          </section>
         ) : null}
       </div>
 

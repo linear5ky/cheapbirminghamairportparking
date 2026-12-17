@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { PublicFaqAccordion, PublicFaqContactLine } from "../../components/PublicFaqAccordion.jsx";
 import { usePublicWebsiteConfig, pathWithPublicSiteQuery } from "../../hooks/usePublicWebsiteConfig.js";
 import { usePublicSeo } from "../../hooks/usePublicSeo.js";
 import { PublicSiteChrome, PublicSiteRoot } from "./PublicSiteChrome.jsx";
 import "../../styles/publicBookingReference.css";
 
-function GuideLayout({ publicSite, menuOpen, setMenuOpen, searchSuffix, title }) {
+function GuideLayout({ publicSite, menuOpen, setMenuOpen, searchSuffix, title, children }) {
   const homeTo = pathWithPublicSiteQuery("/", searchSuffix);
   return (
     <PublicSiteRoot publicSite={publicSite}>
@@ -21,6 +22,7 @@ function GuideLayout({ publicSite, menuOpen, setMenuOpen, searchSuffix, title })
           </Link>
           <div className="ref-page-card">
             <h1 className="ref-page-title">{title}</h1>
+            {children}
           </div>
         </section>
       </PublicSiteChrome>
@@ -74,6 +76,10 @@ export function PublicFaqPage() {
       setMenuOpen={setMenuOpen}
       searchSuffix={searchSuffix}
       title="Parking FAQ"
-    />
+    >
+      <p className="ref-page-subtitle">Booking, changes, cancellations and vehicle limits.</p>
+      <PublicFaqAccordion />
+      <PublicFaqContactLine />
+    </GuideLayout>
   );
 }
