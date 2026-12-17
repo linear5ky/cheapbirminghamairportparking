@@ -1,0 +1,24 @@
+---
+description: How this booking app is shaped and which stack to keep
+alwaysApply: true
+---
+
+# Project map
+
+`docs/global-booking` is one parking booking system for many websites, not a single brand site.
+
+- `client/`: React 18, JSX, Vite, Tailwind. Public booking at `/`, staff back office at `/admin`.
+- `server/`: Express, knex, MySQL. HTTP API is `/api/v1`.
+- One build serves every domain. The API picks the website from the host (`resolvePublicWebsite`, `tbl_websites`).
+- The database is the old PHP app's schema. Use `T` in `server/src/db/tables.js`. Do not rename `tbl_*` columns.
+- New UI widgets go in `client/src/components/ui` (shadcn) and use `cn` from `@/lib/utils`. Do not add another component library.
+- Do not commit, push, or edit `.env` files unless the user asks.
+
+```jsx
+// BAD — one brand baked into a shared page
+const email = "info@cheapbirminghamairportparking.co.uk";
+
+// GOOD — the website row for this domain
+const email = publicSite?.supportEmail?.trim() || "";
+const siteName = publicSite?.siteName?.trim() || "Airport Parking";
+```

@@ -1,0 +1,24 @@
+---
+description: Staff back office layout, form classes, and permission gates
+globs: client/src/pages/admin/**/*.{js,jsx},client/src/layouts/**/*.{js,jsx}
+alwaysApply: false
+---
+
+# Admin UI
+
+The back office is Tailwind utility classes plus the shared styles in `client/src/styles/index.css`.
+
+- Buttons: `btn-primary`, `btn-secondary`. Fields: `input`. Panels: `card`.
+- Stay inside `AdminLayout`. Do not import public `ref-*` styles into admin pages.
+- A page the role cannot open is already gated in `App.jsx` (`UsersRoute`, `WebsitesWriteRoute`, and the other wrappers). New staff screens need the same gate, client and server.
+- Hide write actions when the user lacks the matching permission (`bookings:write`, `products:write`, `websites:write`, and the rest in `server/src/config/permissions.js`). Operators are scoped to their own airport (`staffScope.js`).
+
+```jsx
+// BAD — write control shown to a read-only role
+<button className="rounded bg-blue-600 px-3 py-2">Delete booking</button>
+
+// GOOD
+{user.permissions.includes("bookings:write") ? (
+  <button type="button" className="btn-primary">Update booking</button>
+) : null}
+```

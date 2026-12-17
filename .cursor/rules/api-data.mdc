@@ -1,0 +1,28 @@
+---
+description: API routes, validation, permissions, and the legacy MySQL schema
+globs: server/src/**/*.js
+alwaysApply: false
+---
+
+# API and data
+
+Follow the existing split: route → `validateRequest(zodSchema)` → controller → service. Wrap async handlers with `asyncHandler`. Fail with `AppError`, not a raw `res.status` in a service.
+
+- Staff routes use `authenticate`, then `authorize(...)` or `requirePermission("bookings:write")` (names live in `server/src/config/permissions.js`).
+- Public routes resolve the website with `resolvePublicWebsite`. Do not trust a client-supplied website id on its own for prices, bookings, or Stripe keys.
+- Read and write through knex and `T` in `server/src/db/tables.js`. Schema changes go in `server/sql/` as an upgrade patch, and must keep the old `tbl_*` column names working.
+- Do not log or return JWT secrets, Stripe keys, supplier tokens, or password hashes.
+
+```js
+// BAD
+router.post("/bookings", (req, res) => bookingService.create(req.body));
+
+// GOOD
+router.post(
+  "/",
+  authenticate,
+  requirePermission("bookings:write"),
+  validateRequest(createBookingSchema),
+  asyncHandler(bookingController.create)
+);
+```

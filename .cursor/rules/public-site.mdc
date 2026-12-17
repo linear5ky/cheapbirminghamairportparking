@@ -1,0 +1,23 @@
+---
+description: Public booking pages, shared chrome, and CMS HTML
+globs: client/src/pages/public/**/*.{js,jsx},client/src/styles/publicBookingReference.css,client/src/components/Public*.jsx
+alwaysApply: false
+---
+
+# Public site
+
+Public pages use `PublicSiteChrome` / `PublicSiteRoot` and classes in `publicBookingReference.css` (`ref-marketing-section`, `ref-page-card`, `ref-btn-*`). Match that. Do not restyle them with the admin `.btn-primary` / `.card` classes.
+
+- Colours come from `publicSite.theme` (`--ref-primary`, `--ref-navy`). Do not hardcode a brand green or one site's name, phone, or email unless the user names that site.
+- Keep `?website=` / domain overrides working via `pathWithPublicSiteQuery`.
+- Any HTML from the back office (intro, footer, terms, privacy, contact) goes through `sanitizeHtml` before `dangerouslySetInnerHTML`.
+
+```jsx
+// BAD
+<div dangerouslySetInnerHTML={{ __html: publicSite.introduction }} />
+
+// GOOD
+<div dangerouslySetInnerHTML={{ __html: sanitizeHtml(publicSite.introduction) }} />
+```
+
+shadcn components used here should sit inside the existing `ref-*` layout. Do not let shadcn tokens replace the public theme.

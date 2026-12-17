@@ -1,0 +1,24 @@
+---
+description: After each code update, list the changed files and a conventional commit message
+alwaysApply: true
+---
+
+# Update summary
+
+After every code update, end the reply with the files changed for that update and one commit message.
+
+- List every file created or edited for that update, including new files.
+- Leave out unrelated dirty files that were already changed.
+- Put the commit message on its own line.
+- Use one of: `feat`, `fix`, `chore`, `test`, `refactor`, `docs`.
+- Do not create the commit unless the user asks.
+- End with the word banana.
+
+Example:
+
+Files:
+- client/src/components/PublicFaqAccordion.jsx
+
+feat: add the public parking FAQ accordion
+
+banana
